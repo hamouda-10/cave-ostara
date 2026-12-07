@@ -1,0 +1,308 @@
+@import "tailwindcss";
+
+:root {
+  --vh: 100vh;
+  --s1-stage: #0b0803;
+  --s2-stage: #f2ebd9;
+  --s3-stage: #100d02;
+  --ink: #1b170a;
+  --ink-deep: #14110a;
+  --s1-headline: #40301d;
+  --cream: #f3ede0;
+  --s3-title: #f1ebdc;
+  --s3-body: #efe8d8;
+  --gold: #c2a670;
+  --chat-bg: #b49766;
+  --chat-stroke: #2a2114;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--s1-stage);
+  color: var(--cream);
+  font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-ruqaa {
+  font-family: 'Aref Ruqaa', serif;
+}
+
+.font-ui {
+  font-family: 'Tajawal', system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Full-screen stepped pages container */
+#pages {
+  position: fixed;
+  inset: 0;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  transition: transform 900ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.sec {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--vh);
+  overflow: hidden;
+}
+
+.sec-1 {
+  top: 0;
+  background: var(--s1-stage);
+}
+
+.sec-2 {
+  top: var(--vh);
+  background: var(--s2-stage);
+}
+
+.sec-3 {
+  top: calc(var(--vh) * 2);
+  background: var(--s3-stage);
+}
+
+.sec-4 {
+  top: calc(var(--vh) * 3);
+  background: #0d0a04;
+}
+
+/* 1440px contained design frame */
+.frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  transform-origin: 0 0;
+  direction: ltr; /* Coordinates inside the 1440px stage stay exact left/top */
+  --ox: 0px;
+  --oy: 0px;
+}
+
+.frame-rtl-text {
+  direction: rtl;
+}
+
+/* Edge pinning helpers using CSS translate property */
+.pin-tl {
+  translate: calc(var(--ox) * -1) calc(var(--oy) * -1);
+}
+.pin-tr {
+  translate: var(--ox) calc(var(--oy) * -1);
+}
+.pin-tc {
+  translate: 0 calc(var(--oy) * -1);
+}
+.pin-ml {
+  translate: calc(var(--ox) * -1) 0;
+}
+.pin-mr {
+  translate: var(--ox) 0;
+}
+.pin-br {
+  translate: var(--ox) var(--oy);
+}
+.pin-bl {
+  translate: calc(var(--ox) * -1) var(--oy);
+}
+.pin-bc {
+  translate: 0 var(--oy);
+}
+
+/* S1 floor band */
+.s1-floor {
+  position: absolute;
+  left: -200px;
+  width: 1840px;
+  top: 770px;
+  height: 1600px;
+  background: linear-gradient(#0b0803, #16120a 36px, #15110a);
+  pointer-events: none;
+}
+
+/* S2 floor shadow */
+.s2-shadow {
+  position: absolute;
+  left: 330px;
+  top: 735px;
+  width: 780px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(70, 55, 30, 0.3) 0%,
+    rgba(70, 55, 30, 0.12) 55%,
+    rgba(70, 55, 30, 0) 75%
+  );
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+/* Ruqaa headline styling */
+.headline-line {
+  position: absolute;
+  font-family: 'Aref Ruqaa', serif;
+  font-weight: 700;
+  line-height: 1.08;
+  white-space: nowrap;
+  direction: rtl;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Word-by-word reveal (preserves Arabic Ruqaa cursive connections!) */
+.reveal-word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(0.08em);
+  transition:
+    opacity 0.58s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.58s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.58s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: opacity, filter, transform;
+}
+
+.reveal-line-visible .reveal-word {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0);
+}
+
+/* Fade-in UI elements on S1 load */
+.fade {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+body.ready .fade {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Nav link hover */
+.ostara-nav-link {
+  color: var(--cream);
+  transition: color 0.3s ease;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ostara-nav-link:hover,
+.ostara-nav-link:focus-visible {
+  color: var(--gold);
+}
+
+/* Pill button hover (fills cream with dark ink) */
+.ostara-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cream);
+  background: transparent;
+  transition:
+    background-color 0.28s ease,
+    color 0.28s ease,
+    border-color 0.28s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ostara-pill:hover,
+.ostara-pill:focus-visible {
+  background: var(--cream);
+  color: var(--s1-stage);
+  border-color: var(--cream);
+}
+
+/* Chat floating gold button */
+.ostara-chat-btn {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--chat-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1), box-shadow 0.3s ease;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+.ostara-chat-btn:hover,
+.ostara-chat-btn:focus-visible {
+  transform: scale(1.07);
+  box-shadow: 0 12px 34px rgba(180, 151, 102, 0.35);
+}
+
+/* S3 tagline gold gradient text */
+.s3-tagline-text {
+  background: linear-gradient(180deg, #c9b07c 0%, #b39c6c 45%, #8b7448 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Focus visible accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Custom luxury dark scrollbar for boutique & drawers */
+.ostara-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(194, 166, 112, 0.35) rgba(11, 8, 3, 0.4);
+}
+.ostara-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.ostara-scroll::-webkit-scrollbar-track {
+  background: rgba(11, 8, 3, 0.4);
+}
+.ostara-scroll::-webkit-scrollbar-thumb {
+  background: rgba(194, 166, 112, 0.35);
+  border-radius: 3px;
+}
+.ostara-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(194, 166, 112, 0.6);
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  #pages {
+    transition: none !important;
+  }
+  .fade,
+  .reveal-word {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

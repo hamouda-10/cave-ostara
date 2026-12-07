@@ -1,0 +1,8 @@
+{
+  "name": "كهف أوستارا — Cave Ostara",
+  "description": "معرض ومتجر كهف أوستارا للأجبان المعتّقة الفاخرة والعسل البري — تجربة بصرية فاخرة بخط الرقعة العربي مع تسوّق متكامل بالجنيه المصري وخيارات دفع محلية متنوعة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
